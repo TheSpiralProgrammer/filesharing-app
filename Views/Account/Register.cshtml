@@ -1,0 +1,87 @@
+@model FileSharingApp.Controllers.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="min-h-screen gradient-bg flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg">
+        <div>
+            <i class="fas fa-cloud-upload-alt text-4xl text-purple-600 mx-auto block text-center mb-4"></i>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create your account</h2>
+        </div>
+        <form class="mt-8 space-y-6" method="post">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="FirstName" class="sr-only">First Name</label>
+                    <input id="FirstName" name="FirstName" type="text" required 
+                           class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                           placeholder="First Name">
+                    @if (ViewData.ModelState["FirstName"]?.Errors?.Count > 0)
+                    {
+                        <span class="text-red-600 text-sm">@ViewData.ModelState["FirstName"].Errors[0].ErrorMessage</span>
+                    }
+                </div>
+                <div>
+                    <label for="LastName" class="sr-only">Last Name</label>
+                    <input id="LastName" name="LastName" type="text" required 
+                           class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                           placeholder="Last Name">
+                    @if (ViewData.ModelState["LastName"]?.Errors?.Count > 0)
+                    {
+                        <span class="text-red-600 text-sm">@ViewData.ModelState["LastName"].Errors[0].ErrorMessage</span>
+                    }
+                </div>
+            </div>
+            <div>
+                <label for="Email" class="sr-only">Email address</label>
+                <input id="Email" name="Email" type="email" required 
+                       class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                       placeholder="Email address">
+                @if (ViewData.ModelState["Email"]?.Errors?.Count > 0)
+                {
+                    <span class="text-red-600 text-sm">@ViewData.ModelState["Email"].Errors[0].ErrorMessage</span>
+                }
+            </div>
+            <div>
+                <label for="Password" class="sr-only">Password</label>
+                <input id="Password" name="Password" type="password" required 
+                       class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                       placeholder="Password">
+                @if (ViewData.ModelState["Password"]?.Errors?.Count > 0)
+                {
+                    <span class="text-red-600 text-sm">@ViewData.ModelState["Password"].Errors[0].ErrorMessage</span>
+                }
+            </div>
+            <div>
+                <label for="ConfirmPassword" class="sr-only">Confirm Password</label>
+                <input id="ConfirmPassword" name="ConfirmPassword" type="password" required 
+                       class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+                       placeholder="Confirm Password">
+                @if (ViewData.ModelState["ConfirmPassword"]?.Errors?.Count > 0)
+                {
+                    <span class="text-red-600 text-sm">@ViewData.ModelState["ConfirmPassword"].Errors[0].ErrorMessage</span>
+                }
+            </div>
+            
+            @if (ViewData.ModelState[string.Empty]?.Errors?.Count > 0)
+            {
+                <div class="text-red-600 text-sm">
+                    @foreach (var error in ViewData.ModelState[string.Empty].Errors)
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+            
+            <div>
+                <button type="submit" 
+                        class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+                    Sign up
+                </button>
+            </div>
+            <div class="text-center">
+                <a href="/Account/Login" class="text-purple-600 hover:text-purple-500">Already have an account? Sign in</a>
+            </div>
+        </form>
+    </div>
+</div>

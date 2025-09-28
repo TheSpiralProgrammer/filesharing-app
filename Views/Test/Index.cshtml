@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Database Test";
+}
+
+<div class="min-h-screen bg-gray-100 py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Database Test</h1>
+        
+        @if (ViewBag.Error != null)
+        {
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                <strong>Error:</strong> @ViewBag.Error
+            </div>
+        }
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-2">Database Connection</h3>
+                <p class="text-2xl @(ViewBag.CanConnect == true ? "text-green-600" : "text-red-600")">
+                    @(ViewBag.CanConnect == true ? "✅ Connected" : "❌ Disconnected")
+                </p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-2">Users Count</h3>
+                <p class="text-2xl text-blue-600">@ViewBag.UsersCount</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-2">Files Count</h3>
+                <p class="text-2xl text-blue-600">@ViewBag.FilesCount</p>
+            </div>
+        </div>
+    </div>
+</div>
